@@ -1,3 +1,4 @@
+import os
 import unittest
 import time
 from selenium import webdriver
@@ -13,8 +14,9 @@ class CalculatorTests(unittest.TestCase):
         self.page = CalculatorPage(self.driver)
         self.page.open()
 
+
     def tearDown(self):
-        self.driver.save_screenshot("screen.png")
+        self.driver.save_screenshot(f"screens/{self._testMethodName}.png")
         time.sleep(1)
         self.driver.quit()
 
